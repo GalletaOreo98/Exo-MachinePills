@@ -5,7 +5,6 @@ Una Card normal que contiene solo una imagen
 **/
 @Component({
   selector: 'app-img-card',
-  standalone: true,
   imports: [],
   template: `
     <div class="card mx-auto">

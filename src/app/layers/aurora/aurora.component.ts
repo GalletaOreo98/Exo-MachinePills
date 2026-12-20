@@ -12,7 +12,6 @@ import confetti from 'canvas-confetti';
 
 @Component({
   selector: 'app-aurora',
-  standalone: true,
   imports: [ModalBasicComponent, SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, ImgCardComponent, SpecialCardComponent],
   templateUrl: './aurora.component.html',
   encapsulation: ViewEncapsulation.None,

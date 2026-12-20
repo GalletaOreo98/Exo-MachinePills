@@ -4,10 +4,9 @@ import { NgClass, NgStyle, CommonModule } from '@angular/common';
 Una Card Special que contiene una imagen y/o texto, bordes cromaticos, eventos de click y contenido adicional en el cuerpo de la card text
 **/
 @Component({
-  selector: 'app-special-card',
-  standalone: true,
-  imports: [NgClass, NgStyle, CommonModule],
-  template: `
+    selector: 'app-special-card',
+    imports: [NgClass, NgStyle, CommonModule],
+    template: `
     <div class="card mx-auto">
       <div class="row g-0">
         <div class="col-md-7" 
@@ -39,7 +38,7 @@ Una Card Special que contiene una imagen y/o texto, bordes cromaticos, eventos d
       </div>
     </div>
   `,
-  styles: `
+    styles: `
     .border-chromatic {
       position: relative;
       display: inline-block;

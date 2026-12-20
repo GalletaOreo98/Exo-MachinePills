@@ -5,7 +5,6 @@ Una Card que contiene una imagen y texto de un minigame de Cyberia
 **/
 @Component({
   selector: 'app-cyberia-minigame',
-  standalone: true,
   imports: [RouterModule],
   template: `
     <hr class="mx-auto" style="max-width: 58rem;">

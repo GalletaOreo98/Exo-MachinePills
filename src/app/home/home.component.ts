@@ -4,7 +4,6 @@ import { MyInfoCardComponent } from "./my-info-card/my-info-card.component";
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   imports: [RouterLink, MyInfoCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'

@@ -9,7 +9,6 @@ import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-essence',
-  standalone: true,
   imports: [SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, TextCardComponent, ImgCardComponent],
   templateUrl: './essence.component.html',
   encapsulation: ViewEncapsulation.None,

@@ -9,7 +9,6 @@ import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-immersion',
-  standalone: true,
   imports: [SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, TextCardComponent, ImgCardComponent],
   templateUrl: './immersion.component.html',
   encapsulation: ViewEncapsulation.None,

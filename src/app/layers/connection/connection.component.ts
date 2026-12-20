@@ -10,7 +10,6 @@ import confetti from 'canvas-confetti';
 
 @Component({
   selector: 'app-connection',
-  standalone: true,
   imports: [SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, TextCardComponent, SpecialCardComponent],
   templateUrl: './connection.component.html',
   encapsulation: ViewEncapsulation.None,

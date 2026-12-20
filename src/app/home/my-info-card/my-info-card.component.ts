@@ -3,7 +3,6 @@ import { EventEmitter, Output } from '@angular/core';
 
 @Component({
   selector: 'app-my-info-card',
-  standalone: true,
   imports: [],
   templateUrl: './my-info-card.component.html',
   styleUrl: './my-info-card.component.css'

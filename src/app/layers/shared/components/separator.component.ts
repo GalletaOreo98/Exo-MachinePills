@@ -5,7 +5,6 @@ Separador entre main layer image y el contenido del layer
 **/
 @Component({
   selector: 'app-separator',
-  standalone: true,
   imports: [],
   template: `
     <br>
@@ -25,8 +24,7 @@ Separador entre main layer image y el contenido del layer
         </div>
     </div>
     <br>
-  `,
-  
+  `
 })
 
 export class SeparatorComponent {

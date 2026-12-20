@@ -11,7 +11,6 @@ import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-wadom',
-  standalone: true,
   imports: [SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, TextCardComponent, ImgCardComponent, SpecialCardComponent, SpinnerComponent],
   templateUrl: './wadom.component.html',
   encapsulation: ViewEncapsulation.None,

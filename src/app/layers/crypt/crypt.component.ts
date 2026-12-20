@@ -8,7 +8,6 @@ import { TextCardComponent } from '../shared/components/text-card.component';
 
 @Component({
   selector: 'app-crypt',
-  standalone: true,
   imports: [SeparatorComponent, LayerMainCardComponent, TextCardComponent, ImgTextCardComponent],
   templateUrl: './crypt.component.html',
   encapsulation: ViewEncapsulation.None,

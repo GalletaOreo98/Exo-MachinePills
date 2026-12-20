@@ -4,7 +4,6 @@ Una Card normal que contiene una imagen y texto
 **/
 @Component({
   selector: 'app-img-text-card',
-  standalone: true,
   imports: [],
   template: `
     <div class="card mx-auto">

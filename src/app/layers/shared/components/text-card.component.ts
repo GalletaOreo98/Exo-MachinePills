@@ -4,7 +4,6 @@ Una Card normal que contiene solo texto
 **/
 @Component({
   selector: 'app-text-card',
-  standalone: true,
   imports: [],
   template: `
     <div class="card mx-auto">

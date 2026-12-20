@@ -3,7 +3,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-modal-basic',
-  standalone: true,
   imports: [],
   template: `
     <ng-template #content let-modal>

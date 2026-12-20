@@ -2,7 +2,6 @@ import { Component, ElementRef, OnInit, Renderer2 } from '@angular/core';
 
 @Component({
   selector: 'app-error-page',
-  standalone: true,
   imports: [],
   template: `
     <div class="d-flex justify-content-center align-items-center" style="height: 100vh;">

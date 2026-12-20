@@ -9,7 +9,6 @@ import { layerBodyData, layerMainData } from '../shared/layers-data/ether';
 
 @Component({
   selector: 'app-ether',
-  standalone: true,
   imports: [SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, TextCardComponent, ImgCardComponent],
   templateUrl: './ether.component.html',
   encapsulation: ViewEncapsulation.None,

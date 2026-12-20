@@ -6,7 +6,6 @@ import { productBodyData } from "./cyberia-minigame-data";
 
 @Component({
   selector: 'app-cyberia',
-  standalone: true,
   imports: [RouterLink, CyberiaMinigameComponent],
   templateUrl: './cyberia.component.html',
   styleUrl: './cyberia.component.css'

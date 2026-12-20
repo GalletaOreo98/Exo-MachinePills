@@ -2,7 +2,6 @@ import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-layer-main-card',
-  standalone: true,
   imports: [],
   template: `
     <div class="d-none d-sm-none d-md-none d-lg-block mt-4"></div>
