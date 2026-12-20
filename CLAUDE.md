@@ -27,7 +27,7 @@ Routing (`src/app/app.routes.ts`): `/` is `HomeComponent` (eagerly loaded), ever
 
 ### Styles
 
-`src/styles.css` holds the design tokens (`--bg`, `--box`, `--ink`, `--pink`, `--cyan`, `--accent`, `--font-*`) and the shared classes (`.box`, `.box-body`, `.btn`, `.btn.main`, `.btn-row`, `.stack`, `.pixel`, `.visually-hidden`, `.sky`, `.eyes`). Reuse them before adding component CSS. `--accent` is the colour of the current layer. Animations must stay off under `prefers-reduced-motion`. Title and body fonts come from `@fontsource/*`, listed in `angular.json` → `styles`.
+`src/styles.css` holds the design tokens (`--bg`, `--box`, `--ink`, `--pink`, `--cyan`, `--accent`, `--font-*`) and the shared classes (`.box`, `.box-body`, `.btn`, `.btn.main`, `.btn-row`, `.stack`, `.pixel`, `.visually-hidden`, `.sky`, `.eyes`). Reuse them before adding component CSS. `--accent` is the colour of the current layer (buttons, player, cover border); box headings are always `--pink`. Animations must stay off under `prefers-reduced-motion`. Title and body fonts come from `@fontsource/*`, listed in `angular.json` → `styles`.
 
 ### Shared (`src/app/shared/`)
 

@@ -13,6 +13,12 @@
     </nav>
 
     <header class="box hero">
+      <picture>
+        @if (data.cover.still) {
+          <source media="(prefers-reduced-motion: reduce)" [attr.srcset]="folder() + data.cover.still">
+        }
+        <img [src]="folder() + data.cover.file" [alt]="data.cover.alt" [width]="data.cover.width" [height]="data.cover.height" fetchpriority="high">
+      </picture>
       <div class="panel">
         <p class="pixel number">Layer {{ data.number }}</p>
         <h1>{{ data.name }}</h1>
@@ -23,12 +29,6 @@
           </button>
         }
       </div>
-      <picture>
-        @if (data.cover.still) {
-          <source media="(prefers-reduced-motion: reduce)" [attr.srcset]="folder() + data.cover.still">
-        }
-        <img [src]="folder() + data.cover.file" [alt]="data.cover.alt" [width]="data.cover.width" [height]="data.cover.height" fetchpriority="high">
-      </picture>
     </header>
   </ng-container>
 

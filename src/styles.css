@@ -75,7 +75,7 @@ code { font-size: .95em; overflow-wrap: anywhere; }
 
 .box > h2 {
   padding: 9px 14px;
-  background: var(--accent);
+  background: var(--pink);
   color: var(--on-accent);
   font-size: 18px;
 }
