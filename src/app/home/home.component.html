@@ -13,8 +13,8 @@
     </div>
   </header>
 
-  <section class="box pill" [class.taken]="pill.taken()">
-    <img src="/assets/images/pill.webp" alt="" width="110" height="110">
+  <section class="box pill">
+    <app-pill-image [glitch]="pill.taken()" />
     <div class="pill-text" role="status">
       <h2>Hora de tu píldora</h2>
       @if (pill.taken()) {

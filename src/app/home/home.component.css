@@ -19,13 +19,4 @@
 .pill-text { flex: 1 1 220px; }
 .pill h2 { margin-bottom: 4px; padding: 0; background: none; color: #fff; font-size: 28px; }
 .pill .btn:disabled { background: #3a1d48; color: var(--muted); cursor: default; }
-.taken img { animation: glitched 3s infinite; }
 .latest { font-size: 24px; }
-
-@keyframes glitched {
-  0% { transform: none; filter: hue-rotate(5deg); }
-  30% { transform: translateX(2px) skewX(3deg); }
-  50% { transform: translateX(-3px); }
-  80% { transform: translateX(-3px) skewX(-3deg); }
-  100% { transform: none; filter: hue-rotate(360deg); }
-}
