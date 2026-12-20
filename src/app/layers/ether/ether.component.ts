@@ -1,5 +1,6 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { SeparatorComponent } from '../shared/components/separator.component';
+import { LayerNavComponent } from '../shared/components/layer-nav.component';
 import { LayerMainCardComponent } from '../shared/components/layer-main-card.component';
 import { ImgTextCardComponent } from '../shared/components/img-text-card.component';
 import { TextCardComponent } from '../shared/components/text-card.component';
@@ -9,7 +10,7 @@ import { layerBodyData, layerMainData } from '../shared/layers-data/ether';
 
 @Component({
   selector: 'app-ether',
-  imports: [SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, TextCardComponent, ImgCardComponent],
+  imports: [LayerNavComponent, SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, TextCardComponent, ImgCardComponent],
   templateUrl: './ether.component.html',
   encapsulation: ViewEncapsulation.None,
   styleUrl: './ether.component.css'

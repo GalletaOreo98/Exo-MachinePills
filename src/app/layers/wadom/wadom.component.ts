@@ -1,5 +1,6 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { SeparatorComponent } from '../shared/components/separator.component';
+import { LayerNavComponent } from '../shared/components/layer-nav.component';
 import { LayerMainCardComponent } from '../shared/components/layer-main-card.component';
 import { ImgTextCardComponent } from '../shared/components/img-text-card.component';
 import { TextCardComponent } from '../shared/components/text-card.component';
@@ -11,7 +12,7 @@ import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-wadom',
-  imports: [SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, TextCardComponent, ImgCardComponent, SpecialCardComponent, SpinnerComponent],
+  imports: [LayerNavComponent, SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, TextCardComponent, ImgCardComponent, SpecialCardComponent, SpinnerComponent],
   templateUrl: './wadom.component.html',
   encapsulation: ViewEncapsulation.None,
   styleUrl: './wadom.component.css'

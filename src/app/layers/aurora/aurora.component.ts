@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ModalBasicComponent } from './modal-basic/modal-basic.component';
 import { SeparatorComponent } from '../shared/components/separator.component';
+import { LayerNavComponent } from '../shared/components/layer-nav.component';
 import { LayerMainCardComponent } from '../shared/components/layer-main-card.component';
 import { ImgTextCardComponent } from '../shared/components/img-text-card.component';
 import { layerMainData, layerBodyData } from "../shared/layers-data/aurora";
@@ -12,7 +13,7 @@ import confetti from 'canvas-confetti';
 
 @Component({
   selector: 'app-aurora',
-  imports: [ModalBasicComponent, SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, ImgCardComponent, SpecialCardComponent],
+  imports: [LayerNavComponent, ModalBasicComponent, SeparatorComponent, LayerMainCardComponent, ImgTextCardComponent, ImgCardComponent, SpecialCardComponent],
   templateUrl: './aurora.component.html',
   encapsulation: ViewEncapsulation.None,
   styleUrl: './aurora.component.css'

@@ -2,13 +2,14 @@ import { Component, ElementRef, OnInit, Renderer2, ViewEncapsulation } from '@an
 import { Title } from '@angular/platform-browser';
 import { layerBodyData, layerMainData } from '../shared/layers-data/crypt';
 import { SeparatorComponent } from '../shared/components/separator.component';
+import { LayerNavComponent } from '../shared/components/layer-nav.component';
 import { LayerMainCardComponent } from '../shared/components/layer-main-card.component';
 import { ImgTextCardComponent } from '../shared/components/img-text-card.component';
 import { TextCardComponent } from '../shared/components/text-card.component';
 
 @Component({
   selector: 'app-crypt',
-  imports: [SeparatorComponent, LayerMainCardComponent, TextCardComponent, ImgTextCardComponent],
+  imports: [LayerNavComponent, SeparatorComponent, LayerMainCardComponent, TextCardComponent, ImgTextCardComponent],
   templateUrl: './crypt.component.html',
   encapsulation: ViewEncapsulation.None,
   styleUrl: './crypt.component.css'
