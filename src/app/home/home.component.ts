@@ -5,11 +5,12 @@ import { NEWEST_POSTS } from '../layers/layers';
 import { PillService } from '../shared/pill.service';
 import { SeoService } from '../shared/seo.service';
 import { ShellComponent } from '../shared/shell.component';
+import { BannerComponent } from './banner.component';
 import { PillImageComponent } from './pill-image.component';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ShellComponent, LayerPostComponent, PillImageComponent],
+  imports: [RouterLink, ShellComponent, BannerComponent, LayerPostComponent, PillImageComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

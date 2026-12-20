@@ -1,17 +1,5 @@
 <app-shell>
-  <header shell-header class="box banner">
-    <svg class="lines" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="#2c1638" d="M0 340 200 0h150L150 340zM400 340 600 0h90L490 340z" />
-      <path fill="#3d1c4c" d="M240 340 440 0h60L300 340z" />
-      <path fill="#ff7ac0" d="M-160 340 40 0h70L-90 340zM190 340 390 0h10L200 340z" />
-      <path fill="#7be9ff" d="M-60 340 140 0h18L-42 340zM340 340 540 0h26L366 340z" />
-    </svg>
-    <img src="/assets/images/layers/aurora/0.webp" alt="Retrato glitch de Lain en rosa y cian" width="736" height="683" fetchpriority="high">
-    <div class="title">
-      <h1>Exo-Machine Pills</h1>
-      <p>Don't forget to take your pills!</p>
-    </div>
-  </header>
+  <app-banner shell-header />
 
   <section class="box pill">
     <app-pill-image [glitch]="pill.taken()" />
