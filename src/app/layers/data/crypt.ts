@@ -6,6 +6,7 @@ export const crypt: Layer = {
   number: 7,
   symbol: '✞︎',
   accent: '#ff6fae',
+  ink: '#ffa6bc',
   text: 'Creí poder ocultar mis actos, pero siempre alguien me observaba.',
   cover: { file: 'main.webp', width: 1000, height: 492, alt: 'Dos versiones de Lain mirando al frente' },
   hidden: true,

@@ -45,7 +45,8 @@ Each layer is one data file, `layers/data/<slug>.ts` (`Layer` in `layer.model.ts
 - Images live in `/assets/images/layers/<slug>/` as WebP, at most 1000px wide. `image` needs the file's real `width` and `height` and a Spanish `alt`. Convert with `magick in.jpg -resize '1000x>' -quality 82 out.webp`. `main.webp` is the cover and `main.jpg` is only for social previews.
 - `text` is bound with `[innerHTML]`, so it may contain HTML such as `<br>`.
 - `effect` (`xmas`, `meow`, `hearts`, `swap`) turns the image into a button with a glowing border (`glow`); `swap` also needs `swapFile`.
-- The layout (text beside or below) is chosen from the image's proportions.
+- The layout (text beside or below) is chosen from the image's proportions and the text length. Images are never letterboxed.
+- `<code>` in `text` is the highlighted reddish style. `ink` in the layer tints all its texts (Crypt).
 
 ### Cyberia (`src/app/cyberia/pages/`)
 

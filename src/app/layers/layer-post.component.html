@@ -1,5 +1,5 @@
 @let item = post();
-<article class="box" [class.side]="isSide()" [class.tall]="isTall()">
+<article class="box" [class.side]="isSide()" [class.only-text]="!item.image">
   @if (item.image; as image) {
     @if (item.effect) {
       <button type="button" class="effect" [class.glitch]="glitching()" (click)="runEffect()"
@@ -13,12 +13,12 @@
     }
   }
   <div class="content">
-    <p class="pixel info">
-      <time [attr.datetime]="isoDate()">{{ item.date }}</time>
-      @if (showLayer()) {
+    @if (showLayer()) {
+      <p class="pixel info">
+        <time [attr.datetime]="isoDate()">{{ item.date }}</time>
         <a [routerLink]="'/layers/' + layer().slug">{{ layer().name }}</a>
-      }
-    </p>
+      </p>
+    }
     @if (item.text) {
       <p class="text" [class.short]="isShort()" [innerHTML]="item.text"></p>
     }
@@ -28,6 +28,9 @@
           <a class="btn main" [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
         }
       </div>
+    }
+    @if (!showLayer()) {
+      <time class="pixel date" [attr.datetime]="isoDate()">{{ item.date }}</time>
     }
   </div>
 </article>

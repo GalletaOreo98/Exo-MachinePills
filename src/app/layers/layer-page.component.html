@@ -12,7 +12,7 @@
       }
     </nav>
 
-    <header class="box hero">
+    <header class="box hero" [class.tinted]="data.ink" [style.--ink]="data.ink">
       <picture>
         @if (data.cover.still) {
           <source media="(prefers-reduced-motion: reduce)" [attr.srcset]="folder() + data.cover.still">

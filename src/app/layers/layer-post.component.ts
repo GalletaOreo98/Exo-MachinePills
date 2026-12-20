@@ -9,6 +9,7 @@ Un post de una capa: imagen y/o texto, con efectos al pulsar la imagen
 **/
 @Component({
   selector: 'app-layer-post',
+  host: { '[style.--ink]': 'layer().ink' },
   imports: [RouterLink],
   templateUrl: './layer-post.component.html',
   styleUrl: './layer-post.component.css'
@@ -21,16 +22,12 @@ export class LayerPostComponent implements OnDestroy {
 
   isoDate = computed(() => toIsoDate(this.post().date));
   isShort = computed(() => (this.post().text?.length ?? 0) < 70);
-  /** Las imagenes verticales dejan el texto a un lado, las demas ocupan todo el ancho */
+  /** El texto va al lado de las imagenes verticales, salvo que sea mucho mas largo que la imagen */
   isSide = computed(() => {
     const { image, text } = this.post();
-    return !!image && !!text && image.width / image.height < 1.15;
-  });
-
-  /** Vertical y sin texto: se limita su altura para que quepa en la pantalla */
-  isTall = computed(() => {
-    const { image, text } = this.post();
-    return !!image && !text && image.width / image.height < 0.95;
+    if (!image || !text) return false;
+    const ratio = image.width / image.height;
+    return ratio < 1.15 && text.length < 350 / ratio;
   });
 
   swapped = signal(false);

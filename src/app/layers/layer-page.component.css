@@ -6,6 +6,7 @@
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   border-color: var(--accent);
   background: var(--bg);
+  color: var(--ink);
 }
 
 .panel {
@@ -18,6 +19,7 @@
 
 .number { color: var(--accent); }
 h1 { color: #fff; font-size: clamp(44px, 6vw, 84px); line-height: 1; }
+.tinted h1 { color: #ff648b; }
 picture { display: block; min-height: 400px; position: relative; }
 picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 

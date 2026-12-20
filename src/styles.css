@@ -13,6 +13,8 @@
   --heading: #4a2a68;
   --ink: #f3e4f2;
   --muted: #c9b3cc;
+  --faint: #93899a;
+  --code: #e8508f;
   --on-accent: #1a0a1c;
   --pink: #ff7ac0;
   --cyan: #7be9ff;
@@ -37,7 +39,7 @@ img { max-width: 100%; height: auto; }
 a { color: var(--accent); }
 a:hover { color: #fff; }
 button { font: inherit; cursor: pointer; }
-code { font-size: .95em; overflow-wrap: anywhere; }
+code { color: var(--code); font-size: .95em; overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 /* Cielo estrellado */

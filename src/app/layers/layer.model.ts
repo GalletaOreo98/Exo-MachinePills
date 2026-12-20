@@ -32,6 +32,8 @@ export interface Layer {
   number: number;
   symbol: string;
   accent: string;
+  /** Color de los textos, si no es el normal */
+  ink?: string;
   text: string;
   cover: LayerImage;
   /** Los posts se muestran en el orden del array */
