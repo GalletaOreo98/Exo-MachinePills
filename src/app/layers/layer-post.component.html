@@ -2,9 +2,12 @@
 <article class="box" [class.side]="isSide()" [class.only-text]="!item.image">
   @if (item.image; as image) {
     @if (item.effect) {
-      <button type="button" class="effect" [class.glitch]="glitching()" (click)="runEffect()"
+      <button type="button" class="effect" (click)="runEffect()"
         [style.--g1]="item.glow?.[0]" [style.--g2]="item.glow?.[1]" [style.--g3]="item.glow?.[2]">
         <img [src]="imageSrc()" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" decoding="async">
+        @if (glitching()) {
+          <app-glitch-transition [image]="imageSrc()" [other]="otherSrc()" />
+        }
       </button>
     } @else {
       <a class="image" [href]="imageSrc()" target="_blank" rel="noopener">

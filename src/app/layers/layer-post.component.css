@@ -21,6 +21,7 @@ img { display: block; width: 100%; background: var(--box-hover); }
 
 /* Imagen con efecto: borde cromatico animado */
 .effect {
+  position: relative;
   display: block;
   width: 100%;
   padding: 4px;
@@ -30,15 +31,3 @@ img { display: block; width: 100%; background: var(--box-hover); }
 }
 
 @keyframes glow { 50% { background-position: 75% 50%; } }
-
-.glitch img { animation: glitch .8s steps(1); }
-
-@keyframes glitch {
-  0%, 100% { transform: none; filter: none; }
-  15% { transform: translate(-3px, 2px); filter: hue-rotate(90deg) saturate(2); }
-  30% { transform: translate(4px, -2px) skewX(3deg); filter: contrast(1.6); }
-  45% { transform: translate(-4px, 1px); filter: hue-rotate(180deg) contrast(1.4); }
-  60% { transform: translate(2px, 3px) skewX(-3deg); filter: invert(.15) saturate(2); }
-  75% { transform: translate(-2px, -3px); filter: hue-rotate(45deg); }
-  90% { transform: translate(1px, 1px); filter: brightness(1.2); }
-}

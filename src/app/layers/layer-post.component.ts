@@ -1,6 +1,7 @@
 import { Component, OnDestroy, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { createAudio, playAudio } from '../shared/audio';
+import { GLITCH_TIME, GlitchTransitionComponent } from './glitch-transition.component';
 import { Layer, LayerPost } from './layer.model';
 import { toIsoDate } from './layers';
 
@@ -10,7 +11,7 @@ Un post de una capa: imagen y/o texto, con efectos al pulsar la imagen
 @Component({
   selector: 'app-layer-post',
   host: { '[style.--ink]': 'layer().ink' },
-  imports: [RouterLink],
+  imports: [RouterLink, GlitchTransitionComponent],
   templateUrl: './layer-post.component.html',
   styleUrl: './layer-post.component.css'
 })
@@ -32,14 +33,15 @@ export class LayerPostComponent implements OnDestroy {
 
   swapped = signal(false);
   glitching = signal(false);
-  imageSrc = computed(() => {
-    const { image, swapFile } = this.post();
-    return this.folder() + (this.swapped() ? swapFile : image?.file);
-  });
+  imageSrc = computed(() => this.folder() + (this.swapped() ? this.post().swapFile : this.post().image?.file));
+  /** La otra imagen del efecto 'swap' */
+  otherSrc = computed(() => this.folder() + (this.swapped() ? this.post().image?.file : this.post().swapFile));
 
   private folder = computed(() => `/assets/images/layers/${this.layer().slug}/`);
   private audio?: HTMLAudioElement;
   private timeouts: ReturnType<typeof setTimeout>[] = [];
+  private isSwapping = false;
+  private isDestroyed = false;
 
   async runEffect(): Promise<void> {
     switch (this.post().effect) {
@@ -54,12 +56,13 @@ export class LayerPostComponent implements OnDestroy {
         await this.throwConfetti('❤️');
         break;
       case 'swap':
-        this.swapImage();
+        await this.swapImage();
         break;
     }
   }
 
   ngOnDestroy(): void {
+    this.isDestroyed = true;
     this.audio?.pause();
     this.timeouts.forEach(clearTimeout);
   }
@@ -69,13 +72,25 @@ export class LayerPostComponent implements OnDestroy {
     playAudio(this.audio, true);
   }
 
-  private swapImage(): void {
-    if (this.glitching()) return;
+  private async swapImage(): Promise<void> {
+    if (this.isSwapping) return;
+    this.isSwapping = true;
+    // El efecto mezcla las dos imagenes, asi que la otra tiene que estar cargada
+    const other = new Image();
+    other.src = this.otherSrc();
+    const isLoaded = await other.decode().then(() => true, () => false);
+    if (!isLoaded || this.isDestroyed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (isLoaded) this.swapped.update(value => !value);
+      this.isSwapping = false;
+      return;
+    }
     this.glitching.set(true);
-    // La imagen cambia a mitad del efecto
     this.timeouts = [
-      setTimeout(() => this.swapped.update(value => !value), 300),
-      setTimeout(() => this.glitching.set(false), 800)
+      setTimeout(() => this.swapped.update(value => !value), GLITCH_TIME / 2),
+      setTimeout(() => {
+        this.glitching.set(false);
+        this.isSwapping = false;
+      }, GLITCH_TIME)
     ];
   }
 

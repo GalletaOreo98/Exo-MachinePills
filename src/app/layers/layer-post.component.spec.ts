@@ -1,6 +1,7 @@
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LayerPostComponent } from './layer-post.component';
+import { GLITCH_TIME } from './glitch-transition.component';
 import { PostEffect } from './layer.model';
 import { LAYERS } from './layers';
 
@@ -26,14 +27,15 @@ describe('LayerPostComponent', () => {
   });
 
   it('swaps the image back and forth', fakeAsync(() => {
+    spyOn(HTMLImageElement.prototype, 'decode').and.resolveTo();
     const fixture = create('swap');
     const component = fixture.componentInstance;
     const original = component.imageSrc();
     component.runEffect();
-    tick(800);
+    tick(GLITCH_TIME);
     expect(component.imageSrc()).toContain('12-extra.webp');
     component.runEffect();
-    tick(800);
+    tick(GLITCH_TIME);
     expect(component.imageSrc()).toBe(original);
   }));
 });
