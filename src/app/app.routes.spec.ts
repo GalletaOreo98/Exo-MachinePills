@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 
 describe('routes', () => {
   beforeEach(() => {
     spyOn(HTMLMediaElement.prototype, 'play').and.resolveTo();
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding())] });
   });
 
   it('shows the error page for unknown urls', async () => {
@@ -15,11 +15,16 @@ describe('routes', () => {
     expect(harness.routeNativeElement!.textContent).toContain('404');
   });
 
+  it('shows the error page for unknown layers', async () => {
+    const harness = await RouterTestingHarness.create('/layers/nope');
+    expect(harness.routeNativeElement!.textContent).toContain('404');
+  });
+
   it('removes the eyes background when leaving the error page', async () => {
     const harness = await RouterTestingHarness.create('/error');
-    expect(document.querySelector('.error-page-bg')).not.toBeNull();
+    expect(document.querySelector('.eyes')).not.toBeNull();
     await harness.navigateByUrl('/');
-    expect(document.querySelector('.error-page-bg')).toBeNull();
+    expect(document.querySelector('.eyes')).toBeNull();
   });
 
   it('restores the title when going back home', async () => {
@@ -43,5 +48,14 @@ describe('routes', () => {
     const hrefs = Array.from(harness.routeNativeElement!.querySelectorAll('a')).map(a => a.getAttribute('href'));
     expect(hrefs).toContain('/');
     expect(hrefs).toContain('/layers/connection');
+  });
+
+  it('reveals Crypt in the menu after taking the pill', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const home = harness.routeNativeElement!;
+    expect(home.querySelector('a[href="/layers/crypt"]')).toBeNull();
+    home.querySelector<HTMLButtonElement>('.pill button')!.click();
+    harness.detectChanges();
+    expect(home.querySelector('a[href="/layers/crypt"]')).not.toBeNull();
   });
 });

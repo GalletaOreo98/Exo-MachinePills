@@ -1,43 +1,37 @@
-<div class="d-none d-sm-none d-md-none d-lg-block mt-2"></div>
-<h1 class="visually-hidden">Cyberia Cafe & Club</h1>
-<section class="visually-hidden">
-  <p>
-    Welcome to Cyberia, we have cyberpunk ambiance. Enjoy your coffee!
-  </p>
-</section>
-<div class="d-flex justify-content-center">
-  @if (!this.canvasChecker && hasEnoughScreenSize) {
-    <p class="d-block mt-4">LOADING...</p>
-  }
-</div>
+<main class="sky">
+  <h1 class="visually-hidden">Cyberia Cafe &amp; Club</h1>
 
-@if (hasEnoughScreenSize) {
-  <div class="d-flex justify-content-center" style="min-width: 100%; background-color: #110B34;">
-    <canvas #gameCanvas></canvas>
-  </div>  
-} @else{
-  <div class="d-flex justify-content-center">
-    <h1 class="d-block mt-4">Welcome to Cyberia!</h1>
+  <div class="scene">
+    <canvas #gameCanvas width="800" height="600" role="img" aria-label="Lain en el Cyberia Cafe &amp; Club, con una tele y unos parlantes"></canvas>
+    @if (!ready()) {
+      <p class="pixel loading">LOADING...</p>
+    }
   </div>
-}
 
-<div class="responsive-buttons my-4">
-  <button class="btn btn-danger" routerLink="/">Exit</button>
-  <button class="btn btn-light" (click)="play('MOV_DERECHA')">Play</button>
-  <button class="btn btn-light" (click)="play('MOV_IZQUIERDA')">Stop</button>
-  <button class="btn btn-light" (click)="nextSong()">Next</button>
-  <button class="btn btn-success" (click)="scrollToCyberiaGames()">Games</button>
-</div>
+  <div class="btn-row controls">
+    <a class="btn" routerLink="/">Exit</a>
+    @if (state() === 'dancing') {
+      <button type="button" class="btn main" (click)="stop()">Stop</button>
+      <button type="button" class="btn" (click)="player.next()">Next</button>
+    } @else {
+      <button type="button" class="btn main" [disabled]="!ready() || state() === 'walking'" (click)="play()">Play</button>
+    }
+    <button type="button" class="btn" (click)="games.scrollIntoView({ behavior: 'smooth' })">Games</button>
+  </div>
 
-<h2 class="text-center ds-bios" style="font-size: 3rem;"><span style="color: #F3186E;">CYBERIA </span><span style="color: #1EEDFD;">MINIGAMES</span></h2>
+  <section #games class="games stack">
+    <h2><span>CYBERIA</span> MINIGAMES</h2>
+    @for (game of this.games; track game.gameUrl) {
+      <a class="box game" [routerLink]="'/cyberia' + game.gameUrl">
+        <img [src]="'/assets/images/cyberia/products/' + game.imageName" alt="" width="800" height="816" loading="lazy">
+        <div class="box-body">
+          <h3>{{ game.cardTitle }}</h3>
+          <p>{{ game.cardText }}</p>
+        </div>
+      </a>
+    }
 
-<app-cyberia-minigame #firstMinigame
-  [imgName]="cyberiaProducts[0].imageName"
-  [cardText]="cyberiaProducts[0].cardText"
-  [cardTitle]="cyberiaProducts[0].cardTitle"
-  [gameUrl]="cyberiaProducts[0].gameUrl"
-></app-cyberia-minigame>
-
-<div class="d-flex justify-content-center">
-  <iframe src="https://snowflake.torproject.org/embed.html" width="320" height="240" frameborder="0" scrolling="no"></iframe>
-</div>
+    <iframe src="https://snowflake.torproject.org/embed.html" title="Snowflake: ayuda a otras personas a conectarse a Tor"
+      width="320" height="240" loading="lazy"></iframe>
+  </section>
+</main>

@@ -1,30 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MyInfoCardComponent } from "./my-info-card/my-info-card.component";
+import { LayerPostComponent } from '../layers/layer-post.component';
+import { NEWEST_POSTS } from '../layers/layers';
+import { PillService } from '../shared/pill.service';
+import { SeoService } from '../shared/seo.service';
+import { ShellComponent } from '../shared/shell.component';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, MyInfoCardComponent],
+  imports: [RouterLink, ShellComponent, LayerPostComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
+  pill = inject(PillService);
+  posts = NEWEST_POSTS.slice(0, 5);
 
-  isModalOpen = false;
-  isPillTaken = false;
-  currentime = new Date().getFullYear().toString();
-
-  takeAPill() {
-    this.isPillTaken = true;
-  }
-
-  //Modal de mi carta de información
-  openModal() {
-    this.isModalOpen = !this.isModalOpen;
-  }
-
-  //Recibe el evento de cierre del modal
-  receiveCloseModalEvent($event: boolean) {
-    this.isModalOpen = $event;
+  constructor() {
+    inject(SeoService).update('Exo-Machine Pills', "Don't forget to take your pills! Welcome to Cyberia", '/assets/images/og-meta-pill-img.jpg');
   }
 }

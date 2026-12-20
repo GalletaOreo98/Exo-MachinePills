@@ -1,86 +1,58 @@
-@if (isDialoguing) {
-    <div #novelContainer class="novel-container mt-4" (click)="advanceText()">
-        <div style="background-color: rgba(0, 0, 0, 0);" class="character-image-container">
-            <img src="assets/images/lain-test/personaje.png" alt="Personaje" class="character-image">
-        </div>
-        <div class="tex-container">
-            <div class="text-box mt-4">
-                <p style="user-select: none;">{{ displayedText }}</p>
-            </div>
-            <button class="skip-btn" (click)="skipDialogue();">
-                Saltar
-            </button>
-        </div>
+<main class="sky">
+  <h1 class="visually-hidden">Lain Test</h1>
+
+  @if (isDialoguing) {
+    <div class="novel" [class.fade-out]="isFadingOut">
+      <img src="/assets/images/lain-test/personaje.webp" alt="Chica de lentes que te presenta el test" width="712" height="840">
+      <button type="button" class="text-box" (click)="advanceText()">
+        <span aria-hidden="true">{{ displayedText }}</span>
+        <span class="visually-hidden" aria-live="polite">{{ fullText }} (Toca para continuar)</span>
+      </button>
+      <button type="button" class="btn skip" (click)="skipDialogue()">Saltar</button>
     </div>
-} @else {
-    @if(!this.finished && this.questionsLoaded){
-        <div class="quiz-container mx-auto">
-            <p class="question">{{ questions[currentQuestionIndex].question }}</p>
-            @for(option of questions[currentQuestionIndex].options; track option.text){
-                <div class="option-container">
-                    <button class="option-button" (click)="selectOption(option);">
-                        {{ option.text }}
-                    </button>
-                </div>
-            }
+  } @else if (finished) {
+    <div class="result stack">
+      <section class="box center" role="status">
+        <h2>¡Test finalizado!</h2>
+        <div class="box-body">
+          <p>Tu personalidad es:</p>
+          <p class="personality">{{ testResult }}</p>
         </div>
-    } 
-    @if(this.finished) {
-        <div class="result-container">
-            <p class="result-header">¡Test Finalizado!</p>
-            <p class="result-text">Tu personalidad es: <span class="personality">{{ testResult }}</span></p>
-            <a href="/" class="btn btn-secondary btn-sm">Inicio</a>
-            <a [href]="testResultImage" download="lain-test-result-image.png" class="download-button mx-2">
-                Descargar
-            </a>
-            <a href="/cyberia/laintest" class="btn btn-secondary btn-sm">Repetir</a>
-        </div>
-    
-         <!-- Imagen grande de la Lain Carta que obtuvo el usuario del test -->
-        <div class="image-container">
-            <img [src]="testResultImage" alt="Imagen de test personalidad lain" class="result-image">
-        </div>
+      </section>
 
-        <!-- Barras de estadísticas -->
-        <div class="mx-auto stat-bars-container" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+      <img class="card" [src]="testResultImage" [alt]="'Carta de ' + testResult" width="780" height="1000">
 
-            <div class="stat-bar-container">
-                <img src="assets/icons/heart.svg" alt="heart" class="mini-stat-bar-icon">
-                <div class="stat-bar">
-                    <div class="stat-fill" [style]="'width: ' + vitality + '%'"></div>
-                </div>
-            </div>
-
-            <div class="stat-bar-container">
-                <img src="assets/icons/sword.svg" alt="strength" class="mini-stat-bar-icon">
-                <div class="stat-bar">
-                    <div class="stat-fill" [style]="'width: ' + strength + '%'"></div>
-                </div>
-            </div>
-            
-            <div class="stat-bar-container">
-                <img src="assets/icons/energy.svg" alt="energy" class="mini-stat-bar-icon">
-                <div class="stat-bar">
-                    <div class="stat-fill" [style]="'width: ' + energy + '%'"></div>
-                </div>
-            </div>
-            
-            <div class="stat-bar-container">
-                <img src="assets/icons/magic.svg" alt="intelligence" class="mini-stat-bar-icon">
-                <div class="stat-bar">
-                    <div class="stat-fill" [style]="'width: ' + intelligence + '%'"></div>
-                </div>
-            </div>
-        </div>
-
-        @if(hasExtravagantPersonality) {
-            <div class="extravagant-personality">
-                <div>
-                    <p>¡Felicidades! Tienes una personalidad única y muy difícil de medir, por lo que has desbloqueado una carta oculta</p>
-                </div>
-                <a class="btn btn-secondary btn-sm" (click)="applyExtravagantPersonality()">Obtener</a>
-            </div>
-            <br>
+      <dl class="box box-body stats">
+        @for (stat of stats; track stat.label) {
+          <div>
+            <dt><img [src]="'/assets/icons/' + stat.icon + '.svg'" alt="" width="20" height="20"> {{ stat.label }}</dt>
+            <dd><i aria-hidden="true"><b [style.width.%]="stat.value"></b></i> {{ stat.value }}%</dd>
+          </div>
         }
-    }
-}
+      </dl>
+
+      @if (hasExtravagantPersonality) {
+        <section class="box box-body stack center">
+          <p>¡Felicidades! Tienes una personalidad única y muy difícil de medir, por lo que has desbloqueado una carta oculta</p>
+          <button type="button" class="btn main" (click)="applyExtravagantPersonality()">Obtener</button>
+        </section>
+      }
+
+      <div class="btn-row actions">
+        <a class="btn main" [href]="downloadImage" download="lain-test-result-image.png">Descargar carta</a>
+        <button type="button" class="btn" (click)="restart()">Repetir</button>
+        <a class="btn" routerLink="/cyberia">Cyberia</a>
+        <a class="btn" routerLink="/">Home</a>
+      </div>
+    </div>
+  } @else if (questionsLoaded) {
+    <div class="quiz box">
+      <p class="pixel progress">Pregunta {{ currentQuestionIndex + 1 }} de {{ questions.length }}</p>
+      <progress [value]="currentQuestionIndex" [max]="questions.length" aria-label="Progreso del test"></progress>
+      <h2 aria-live="polite">{{ questions[currentQuestionIndex].question }}</h2>
+      @for (option of questions[currentQuestionIndex].options; track option) {
+        <button type="button" class="btn full" (click)="selectOption(option)">{{ option.text }}</button>
+      }
+    </div>
+  }
+</main>

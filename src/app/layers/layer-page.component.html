@@ -1,0 +1,46 @@
+@let data = layer();
+<app-shell [accent]="data.accent" [eyes]="!!data.hidden">
+  <ng-container shell-header>
+    <nav class="btn-row crumbs" aria-label="Navegación">
+      <a class="btn" routerLink="/">Home</a>
+      <span class="space"></span>
+      @if (previous(); as layer) {
+        <a class="btn" [routerLink]="'/layers/' + layer.slug"><span aria-hidden="true">←</span> {{ layer.name }}</a>
+      }
+      @if (next(); as layer) {
+        <a class="btn main" [routerLink]="'/layers/' + layer.slug">{{ layer.name }} <span aria-hidden="true">→</span></a>
+      }
+    </nav>
+
+    <header class="box hero">
+      <div class="panel">
+        <p class="pixel number">Layer {{ data.number }}</p>
+        <h1>{{ data.name }}</h1>
+        <p [innerHTML]="data.text"></p>
+        @if (data.ambience) {
+          <button type="button" class="btn main" [attr.aria-pressed]="ambienceOn()" (click)="toggleAmbience()">
+            Sonido: {{ ambienceOn() ? 'activado' : 'desactivado' }}
+          </button>
+        }
+      </div>
+      <picture>
+        @if (data.cover.still) {
+          <source media="(prefers-reduced-motion: reduce)" [attr.srcset]="folder() + data.cover.still">
+        }
+        <img [src]="folder() + data.cover.file" [alt]="data.cover.alt" [width]="data.cover.width" [height]="data.cover.height" fetchpriority="high">
+      </picture>
+    </header>
+  </ng-container>
+
+  <div class="separator" aria-hidden="true">
+    <span>{{ data.symbol.repeat(5) }}</span><i></i><span>{{ data.symbol.repeat(5) }}</span>
+  </div>
+
+  @for (post of data.posts; track post) {
+    <app-layer-post [layer]="data" [post]="post" />
+  }
+
+  @if (data.hasBreak) {
+    <app-break-dialog />
+  }
+</app-shell>

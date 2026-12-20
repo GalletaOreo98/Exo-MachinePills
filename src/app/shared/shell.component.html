@@ -1,0 +1,87 @@
+<div class="sky" [class.eyes]="eyes()" [style.--accent]="accent()">
+  <button type="button" class="btn main skip" (click)="main.focus()">Saltar al contenido</button>
+
+  <div class="wrap">
+    <ng-content select="[shell-header]" />
+
+    <div class="cols">
+      <aside class="stack left" aria-label="Menú y perfil">
+        <nav class="box" aria-label="Layers">
+          <h2>The layers</h2>
+          @for (layer of layers(); track layer.slug) {
+            <a class="nav" [routerLink]="'/layers/' + layer.slug" routerLinkActive="current" ariaCurrentWhenActive="page">
+              <span class="symbol" [style.color]="layer.accent" aria-hidden="true">{{ layer.symbol }}</span>
+              <span class="name">{{ layer.name }}</span>
+              <small class="muted">Layer {{ layer.number }}</small>
+            </a>
+          }
+        </nav>
+
+        <section class="box about">
+          <h2>About me</h2>
+          <div class="box-body">
+            <img src="/assets/images/profile-pic.png" alt="" width="112" height="112" loading="lazy">
+            <p class="about-name">Or3odev</p>
+            <p>Systems Engineer</p>
+            <p class="muted">A non-aesthetic cookie</p>
+            <p><a href="mailto:or3odev&#64;exo-machinepills.com">Escríbeme</a></p>
+          </div>
+        </section>
+
+        <section class="box">
+          <h2>Updates</h2>
+          <ul class="box-body updates">
+            <li><time class="pixel" [attr.datetime]="toIsoDate(lastUpdate)">{{ lastUpdate }}</time> Last update</li>
+            @for (item of newest; track item.layer.slug) {
+              <li>
+                <time class="pixel" [attr.datetime]="toIsoDate(item.post.date)">{{ item.post.date }}</time>
+                Nuevo en <a [routerLink]="'/layers/' + item.layer.slug">{{ item.layer.name }}</a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <div class="blinkies" aria-hidden="true">
+          <p style="color: #ff7ac0; background: #2a0f26">Todos estamos conectados</p>
+          <p style="color: #7be9ff; background: #0b2232">Let's all love Lain</p>
+          <p style="color: #c9a6ff; background: #1d1138">Welcome to Cyberia</p>
+        </div>
+      </aside>
+
+      <main #main class="stack" tabindex="-1">
+        <ng-content />
+      </main>
+
+      <aside class="stack right" aria-label="Música, Cyberia y enlaces">
+        <app-player />
+
+        <section class="box">
+          <h2>Cyberia Cafe &amp; Club</h2>
+          <img class="cafe" src="/assets/images/cyberia/cafe.png" alt="" width="800" height="600" loading="lazy">
+          <div class="box-body"><a class="btn full" routerLink="/cyberia">Entrar al café</a></div>
+        </section>
+
+        <section class="box">
+          <h2>Lain Test</h2>
+          <div class="box-body stack">
+            <p>Descubre cuál Lain eres y recibe una carta con tu resultado.</p>
+            <a class="btn full" routerLink="/cyberia/laintest">Hacer el test</a>
+          </div>
+        </section>
+
+        <section class="box">
+          <h2>Links</h2>
+          <div class="box-body links">
+            @for (link of links; track link.label) {
+              <a [href]="link.url" target="_blank" rel="noopener">
+                <span [style.background]="link.background" [style.color]="link.color">{{ link.label }}</span>
+              </a>
+            }
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="muted">&copy; {{ year }} Or3odev. All Rights Reserved.</footer>
+  </div>
+</div>

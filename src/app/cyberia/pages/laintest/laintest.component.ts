@@ -1,27 +1,19 @@
-import { Component, ElementRef, OnInit, Renderer2, ViewChild } from '@angular/core';
-import { LaintestService } from './laintest.service';
-import { ViewportScroller } from '@angular/common';
-
-export interface Question {
-  question: string;
-  options: Option[];
-}
-
-export interface Option {
-  text: string;
-  personalities: string[];
-}
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { createAudio, playAudio } from '../../../shared/audio';
+import { SeoService } from '../../../shared/seo.service';
+import { LaintestService, Option, Question } from './laintest.service';
 
 @Component({
   selector: 'app-laintest',
-  standalone: true,
+  imports: [RouterLink],
   templateUrl: './laintest.component.html',
   styleUrl: './laintest.component.css'
 })
-export class LaintestComponent implements OnInit {
-  private audio: HTMLAudioElement;
-  @ViewChild('novelContainer') novelContainer!: ElementRef;
-
+export class LaintestComponent implements OnInit, OnDestroy {
+  private audio = createAudio('/assets/audio/lain-test/blip.mp3');
+  private questionService = inject(LaintestService);
+  private fadeTimeout?: ReturnType<typeof setTimeout>;
 
   questions: Question[] = [];
 
@@ -44,14 +36,14 @@ export class LaintestComponent implements OnInit {
   };
 
   personalityImages: { [key: string]: string } = {
-    LB: 'assets/images/lain-test/lain-cards/01-lain-brava.png',
-    LG: 'assets/images/lain-test/lain-cards/03-lain-gato.png',
-    LD: 'assets/images/lain-test/lain-cards/04-lain-depresiva.png',
-    LO: 'assets/images/lain-test/lain-cards/02-lain-osito.png',
-    LT: 'assets/images/lain-test/lain-cards/05-lain-torpe.png',
-    LV: 'assets/images/lain-test/lain-cards/07-lain-virtual.png',
-    LN: 'assets/images/lain-test/lain-cards/06-lain-narcisista.png',
-    LGL: 'assets/images/lain-test/lain-cards/08-lain-glitch.png'
+    LB: '/assets/images/lain-test/lain-cards/01-lain-brava.webp',
+    LG: '/assets/images/lain-test/lain-cards/03-lain-gato.webp',
+    LD: '/assets/images/lain-test/lain-cards/04-lain-depresiva.webp',
+    LO: '/assets/images/lain-test/lain-cards/02-lain-osito.webp',
+    LT: '/assets/images/lain-test/lain-cards/05-lain-torpe.webp',
+    LV: '/assets/images/lain-test/lain-cards/07-lain-virtual.webp',
+    LN: '/assets/images/lain-test/lain-cards/06-lain-narcisista.webp',
+    LGL: '/assets/images/lain-test/lain-cards/08-lain-glitch.webp'
   };
 
   testResultImage: string = '';
@@ -62,6 +54,7 @@ export class LaintestComponent implements OnInit {
 
   // Dialogo inicial
   isDialoguing = true;
+  isFadingOut = false;
 
   texts: string[] = [
     '(Bien, aquí vamos...)',
@@ -86,19 +79,17 @@ export class LaintestComponent implements OnInit {
   energy = 60;    
   intelligence = 90;
 
-  constructor(private questionService: LaintestService, private renderer: Renderer2, private viewportScroller: ViewportScroller) {
-    this.audio = new Audio();
-    this.audio.src = 'assets/audio/lain-test/blip.mp3';
+  constructor() {
+    inject(SeoService).update('Lain Test', 'Descubre cuál Lain eres con este pseudo-test de personalidad y recibe una carta de Lain con tu resultado.', '/assets/images/lain-test/lain-cards/01-lain-brava.png');
   }
 
   ngOnInit(): void {
-    this.viewportScroller.scrollToPosition([0, 0]);
-    console.log("Scrolled to top");
     this.loadQuestions();
   }
 
   ngOnDestroy(): void {
     clearTimeout(this.typingTimeout);
+    clearTimeout(this.fadeTimeout);
     this.audio.pause();
   }
 
@@ -106,12 +97,10 @@ export class LaintestComponent implements OnInit {
     this.questionService.getQuestions().subscribe((data: Question[]) => {
       this.questions = data;
       this.questionsLoaded = true;
-      //console.log(this.personalityPoints);
-      console.log("Total preguntas:", this.questions.length);
     });
   }
 
-  selectOption(option: any): void {
+  selectOption(option: Option): void {
     option.personalities.forEach((personality: string) => {
       this.personalityPoints[personality]++;
     });
@@ -141,7 +130,6 @@ export class LaintestComponent implements OnInit {
       }
     }
 
-    //console.log(this.personalityPoints);
 
     this.testResultImage = this.personalityImages[topPersonality];
 
@@ -184,20 +172,17 @@ export class LaintestComponent implements OnInit {
   applyExtravagantPersonality() {
     this.testResult = this.extravagantPersonality;
     this.testResultImage = this.personalityImages['LGL'];
+    this.hasExtravagantPersonality = false;
   }
 
   calculateStatsBar() {
     //Vitalidad: LO, LV
     const totalVitality = this.personalityPoints['LO'] + this.personalityPoints['LV'];
-    console.log('Vitalidad:', totalVitality);
     const vitalityPercentage = (totalVitality / (this.MAX_POINTS_PER_PERSONALITY)) * 100;
-    console.log('Vitalidad (%):', vitalityPercentage);
     this.vitality = vitalityPercentage;
     //Fuerza: LB, LN
     const totalStrength = this.personalityPoints['LB'] + this.personalityPoints['LN'];
-    console.log('Fuerza:', totalStrength);
     const strengthPercentage = (totalStrength / (this.MAX_POINTS_PER_PERSONALITY)) * 100;
-    console.log('Fuerza (%):', strengthPercentage);
     this.strength = strengthPercentage;
     //Energia: LT, LD
     let totalEnergy;
@@ -207,15 +192,11 @@ export class LaintestComponent implements OnInit {
     (this.personalityPoints['LT'] >= 3 && this.personalityPoints['LD'] > 3) ? totalEnergy++ : totalEnergy;
     this.personalityPoints['LT'] >= 5 ? totalEnergy++ : totalEnergy;
     totalEnergy = totalEnergy < 0 ? 0 : totalEnergy;
-    console.log('Energia:', totalEnergy);
     const energyPercentage = (totalEnergy / this.MAX_POINTS_PER_PERSONALITY) * 100;
-    console.log('Energia (%):', energyPercentage);
     this.energy = energyPercentage;
     //Inteligencia: LG, LGL
     const totalIntelligence = this.personalityPoints['LG'] + this.personalityPoints['LGL'];
-    console.log('Inteligencia:', totalIntelligence);
     const intelligencePercentage = (totalIntelligence / ((this.MAX_POINTS_PER_PERSONALITY + this.MAX_POINTS_LGL)/1.2)) * 100;
-    console.log('Inteligencia (%):', intelligencePercentage);
     this.intelligence = intelligencePercentage;
   }
   
@@ -246,9 +227,8 @@ export class LaintestComponent implements OnInit {
       this.charIndex = 0;
       this.typeText();
     } else {
-      console.log('Fin del diálogo.');
-      this.fadeOutNovel();
-      setTimeout(() => this.isDialoguing = false, 1100);
+      this.isFadingOut = true;
+      this.fadeTimeout = setTimeout(() => this.isDialoguing = false, 1100);
     }
   }
 
@@ -258,12 +238,27 @@ export class LaintestComponent implements OnInit {
   }
 
   playBlipSound() {
-    this.audio.pause();
-    this.audio.currentTime = 0;
-    this.audio.play();
+    playAudio(this.audio, true);
   }
 
-  fadeOutNovel() {
-    this.renderer.addClass(this.novelContainer.nativeElement, 'fade-out');
+  /** La carta en PNG, que es la que se descarga */
+  get downloadImage(): string {
+    return this.testResultImage.replace('.webp', '.png');
+  }
+
+  get stats() {
+    return [
+      { label: 'Vitalidad', icon: 'heart', value: this.vitality },
+      { label: 'Fuerza', icon: 'sword', value: this.strength },
+      { label: 'Energía', icon: 'energy', value: this.energy },
+      { label: 'Inteligencia', icon: 'magic', value: this.intelligence },
+    ].map(stat => ({ ...stat, value: Math.min(100, Math.round(stat.value)) }));
+  }
+
+  restart(): void {
+    for (const personality in this.personalityPoints) this.personalityPoints[personality] = 0;
+    this.hasExtravagantPersonality = false;
+    this.currentQuestionIndex = 0;
+    this.finished = false;
   }
 }

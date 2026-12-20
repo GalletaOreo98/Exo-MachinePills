@@ -1,4 +1,5 @@
 import { TestBed, fakeAsync, tick, flush } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { LaintestComponent } from './laintest.component';
 import { LaintestService } from './laintest.service';
@@ -11,7 +12,7 @@ describe('LaintestComponent', () => {
     play = spyOn(HTMLMediaElement.prototype, 'play').and.resolveTo();
     TestBed.configureTestingModule({
       imports: [LaintestComponent],
-      providers: [{ provide: LaintestService, useValue: { getQuestions: () => of([]) } }]
+      providers: [provideRouter([]), { provide: LaintestService, useValue: { getQuestions: () => of([]) } }]
     });
     component = TestBed.createComponent(LaintestComponent).componentInstance;
   });

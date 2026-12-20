@@ -1,65 +1,35 @@
-<div class="mt-4">
+<app-shell>
+  <header shell-header class="box banner">
+    <svg class="lines" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#2c1638" d="M0 340 200 0h150L150 340zM400 340 600 0h90L490 340z" />
+      <path fill="#3d1c4c" d="M240 340 440 0h60L300 340z" />
+      <path fill="#ff7ac0" d="M-160 340 40 0h70L-90 340zM190 340 390 0h10L200 340z" />
+      <path fill="#7be9ff" d="M-60 340 140 0h18L-42 340zM340 340 540 0h26L366 340z" />
+    </svg>
+    <img src="/assets/images/layers/aurora/0.webp" alt="Retrato glitch de Lain en rosa y cian" width="736" height="683" fetchpriority="high">
+    <div class="title">
+      <h1>Exo-Machine Pills</h1>
+      <p>Don't forget to take your pills!</p>
+    </div>
+  </header>
 
-  <h1 class="text-center">Don't forget to take your pills!</h1>
+  <section class="box pill" [class.taken]="pill.taken()">
+    <img src="/assets/images/pill.webp" alt="" width="110" height="110">
+    <div class="pill-text" role="status">
+      <h2>Hora de tu píldora</h2>
+      @if (pill.taken()) {
+        <p>Ahora puedes ver la última capa: <a routerLink="/layers/crypt">Crypt</a></p>
+      } @else {
+        <p>Hay una capa que todavía no puedes ver.</p>
+      }
+    </div>
+    <button type="button" class="btn main" [disabled]="pill.taken()" (click)="pill.take()">
+      {{ pill.taken() ? 'Pill taken' : 'Take a pill' }}
+    </button>
+  </section>
 
-  <br>
-
-  <div class="d-flex justify-content-center">
-    <a id="pill" class="pill-normal" [class.pill-glitched]="isPillTaken" href="https://youtube.com/playlist?list=PLysI2Rm9zlU5y3NhbKyEtzNgXaGSIGjZZ"
-      target="_blank" rel="noopener" aria-label="YouTube playlist"></a>
-  </div>
-
-  <br>
-
-  <div class="d-flex justify-content-center">
-    <button class="btn btn-danger" (click)="takeAPill()">Take a pill</button>
-  </div>
-
-  
-  @if (isModalOpen) {
-    <app-my-info-card (closeEvent)="receiveCloseModalEvent($event)"></app-my-info-card>
+  <h2 class="latest">Lo más nuevo</h2>
+  @for (item of posts; track item.post) {
+    <app-layer-post [layer]="item.layer" [post]="item.post" [showLayer]="true" />
   }
-  
-  <div class="d-flex justify-content-center mt-4">
-    <ul class="layers-list">
-      <li>
-        <a class="h5" routerLink="/layers/essence">Layer 1 - Essence</a>
-      </li>
-      <li>
-        <a class="h5" routerLink="/layers/immersion">Layer 2 - Immersion</a>
-      </li>
-      <li>
-        <a class="h5" routerLink="/layers/aurora">Layer 3 - Aurora</a>
-      </li>
-      <li>
-        <a class="h5" routerLink="/layers/wadom">Layer 4 - Wadom</a>
-      </li>
-      <li>
-        <a class="h5" routerLink="/layers/connection">Layer 5 - Connection</a>
-      </li>
-      <li>
-        <a class="h5" routerLink="/layers/ether">Layer 6 - Ether</a>
-      </li>
-      <li>
-        <a class="h5" id="hidden-layer" [class.revealed]="isPillTaken" [attr.tabindex]="isPillTaken ? null : -1"
-          [attr.aria-hidden]="isPillTaken ? null : true" routerLink="/layers/crypt">Layer 7 - Crypt</a>
-      </li>
-    </ul>
-  </div>
-  
-  <!-- Last update -->
-  <div class="d-flex justify-content-center">
-    <h5 style="font-size: 0.9rem; color: #949494; font-style: italic;">Last update: 15/08/2026</h5>
-  </div>
-
-  <div class="d-flex justify-content-center" style="margin-bottom: 5rem;">
-    <a class="h4 neon-text" routerLink="/cyberia">Cyberia Cafe &amp; Club</a>
-  </div>
-
-  <footer class="d-flex justify-content-center fixed-bottom p-2" style="background-color: #161616;">
-    <small>
-      &copy; {{currentime}}
-      <button type="button" class="info-btn" (click)="openModal()">Or3odev</button> All Rights Reserved.
-    </small>
-  </footer>
-</div>
+</app-shell>

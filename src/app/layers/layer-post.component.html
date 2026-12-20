@@ -1,0 +1,33 @@
+@let item = post();
+<article class="box" [class.side]="isSide()" [class.tall]="isTall()">
+  @if (item.image; as image) {
+    @if (item.effect) {
+      <button type="button" class="effect" [class.glitch]="glitching()" (click)="runEffect()"
+        [style.--g1]="item.glow?.[0]" [style.--g2]="item.glow?.[1]" [style.--g3]="item.glow?.[2]">
+        <img [src]="imageSrc()" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" decoding="async">
+      </button>
+    } @else {
+      <a class="image" [href]="imageSrc()" target="_blank" rel="noopener">
+        <img [src]="imageSrc()" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" decoding="async">
+      </a>
+    }
+  }
+  <div class="content">
+    <p class="pixel info">
+      <time [attr.datetime]="isoDate()">{{ item.date }}</time>
+      @if (showLayer()) {
+        <a [routerLink]="'/layers/' + layer().slug">{{ layer().name }}</a>
+      }
+    </p>
+    @if (item.text) {
+      <p class="text" [class.short]="isShort()" [innerHTML]="item.text"></p>
+    }
+    @if (item.links) {
+      <div class="btn-row">
+        @for (link of item.links; track link.url) {
+          <a class="btn main" [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+        }
+      </div>
+    }
+  </div>
+</article>

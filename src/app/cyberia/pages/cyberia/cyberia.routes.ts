@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 export const cyberiaRoutes: Routes = [
   {
     path: '',
+    title: 'Cyberia',
     loadComponent: () => import('./cyberia.component'),
   },
   {

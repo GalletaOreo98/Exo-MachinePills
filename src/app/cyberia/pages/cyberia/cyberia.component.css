@@ -1,23 +1,20 @@
-@font-face {
-    font-family: 'Nintendo DS BIOS';
-    src: url('../../../../assets/fonts/dsbios.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
+.sky { --accent: #f3186e; padding-bottom: 40px; }
+.scene { position: relative; background: #110b34; text-align: center; }
+canvas { display: block; width: 800px; max-width: 100%; margin: 0 auto; image-rendering: pixelated; }
+.loading { position: absolute; inset: 45% 0 auto; }
+.controls { justify-content: center; padding: 20px 12px 32px; }
+.controls .main { color: #fff; background: #c90f56; }
+.controls .main:disabled { opacity: .6; cursor: default; }
 
-.ds-bios {
-    font-family: 'Nintendo DS BIOS', sans-serif;
-}
+.games { max-width: 900px; margin: 0 auto; padding: 0 16px; justify-items: center; }
+h2 { color: #1eedfd; font: 400 clamp(36px, 9vw, 56px)/1 var(--font-pixel); text-align: center; }
+h2 span { color: #ff4f93; }
+h3 { color: #fff; font-size: 26px; margin-bottom: 6px; }
+.game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; color: var(--ink); text-decoration: none; }
+.game:hover { border-color: #1eedfd; }
+.game img { display: block; }
+iframe { max-width: 100%; border: 0; }
 
-.responsive-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    max-width: 100%;
-    overflow-x: auto;
-    padding: 0 10px;
-}
-
-.responsive-buttons button {
-    margin: 5px;
+@media (max-width: 560px) {
+  .game { grid-template-columns: minmax(0, 1fr); }
 }

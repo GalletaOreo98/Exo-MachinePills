@@ -1,6 +1,8 @@
-import { TestBed, fakeAsync, tick, flush } from '@angular/core/testing';
+import { TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import CyberiaComponent from './cyberia.component';
+
+const WALK_TIME = 185 + 85 * 60;
 
 describe('CyberiaComponent', () => {
   let play: jasmine.Spy;
@@ -14,45 +16,44 @@ describe('CyberiaComponent', () => {
 
   function createReadyComponent() {
     const fixture = TestBed.createComponent(CyberiaComponent);
-    const component = fixture.componentInstance;
-    const noop = () => {};
-    component.ctx = { clearRect: noop, drawImage: noop, fillText: noop } as unknown as CanvasRenderingContext2D;
-    component.canvas = { nativeElement: document.createElement('canvas') } as any;
-    component.hasEnoughScreenSize = true;
-    component.canvasObjectsReady = true;
-    return { fixture, component };
+    fixture.componentInstance.ready.set(true);
+    return { fixture, component: fixture.componentInstance };
   }
 
-  it('plays the music when the character reaches the speakers', fakeAsync(() => {
+  it('plays the music when the character reaches the speakers and stops it on demand', fakeAsync(() => {
     const { fixture, component } = createReadyComponent();
-    component.play('MOV_DERECHA');
-    tick(85 * 61);
+    component.play();
+    tick(WALK_TIME - 100);
+    expect(play).not.toHaveBeenCalled();
+    tick(100);
     expect(play).toHaveBeenCalledTimes(1);
+    expect(component.state()).toBe('dancing');
+
+    component.stop();
+    tick(WALK_TIME);
+    expect(component.state()).toBe('idle');
+    expect(component.player.playing()).toBeFalse();
     fixture.destroy();
     flush();
   }));
 
   it('does not start the music if the user leaves while the character is walking', fakeAsync(() => {
     const { fixture, component } = createReadyComponent();
-    component.play('MOV_DERECHA');
+    component.play();
     tick(500);
     fixture.destroy();
-    tick(85 * 61);
+    tick(WALK_TIME);
     expect(play).not.toHaveBeenCalled();
-    (component as any).character.isDoingSomething = '';
     flush();
   }));
 
   it('stops dancing when the user leaves', fakeAsync(() => {
     const { fixture, component } = createReadyComponent();
-    component.play('MOV_DERECHA');
-    tick(85 * 61);
+    component.play();
+    tick(WALK_TIME);
     fixture.destroy();
-    tick(1000);
-    const clear = spyOn(component.ctx!, 'clearRect');
-    tick(2000);
-    expect(clear).not.toHaveBeenCalled();
-    (component as any).character.isDoingSomething = '';
+    // flush falla si el bucle de baile sigue activo
     flush();
+    expect(component.player.playing()).toBeFalse();
   }));
 });
