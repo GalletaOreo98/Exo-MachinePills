@@ -1,10 +1,38 @@
-li:hover,
-li:active {
+.layers-list {
+  list-style: none;
+}
+
+.layers-list a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.layers-list a:hover,
+.layers-list a:active {
   color: red;
-  cursor: pointer;
+}
+
+#hidden-layer {
+  color: #161616;
+}
+
+#hidden-layer.revealed {
+  color: #8a8a8a;
+}
+
+.info-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4da3ff;
+  font-weight: bold;
+  text-decoration: underline;
 }
 
 .neon-text {
+  color: inherit;
+  text-decoration: none;
   animation: neon-animation 2s linear infinite;
 }
 .neon-text:hover,

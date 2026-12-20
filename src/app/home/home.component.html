@@ -5,13 +5,14 @@
   <br>
 
   <div class="d-flex justify-content-center">
-    <div id="pill" class="pill-normal" (click)="redirectToURL()"></div>
+    <a id="pill" class="pill-normal" [class.pill-glitched]="isPillTaken" href="https://youtube.com/playlist?list=PLysI2Rm9zlU5y3NhbKyEtzNgXaGSIGjZZ"
+      target="_blank" rel="noopener" aria-label="YouTube playlist"></a>
   </div>
 
   <br>
 
   <div class="d-flex justify-content-center">
-    <button class="btn btn-danger" (click)="takeAPill();">Take a pill</button>
+    <button class="btn btn-danger" (click)="takeAPill()">Take a pill</button>
   </div>
 
   
@@ -20,27 +21,28 @@
   }
   
   <div class="d-flex justify-content-center mt-4">
-    <ul style="list-style: none;">
-      <li routerLink="/layers/essence">
-        <h5>Layer 1 - Essence</h5>
+    <ul class="layers-list">
+      <li>
+        <a class="h5" routerLink="/layers/essence">Layer 1 - Essence</a>
       </li>
-      <li routerLink="/layers/immersion">
-        <h5>Layer 2 - Immersion</h5>
+      <li>
+        <a class="h5" routerLink="/layers/immersion">Layer 2 - Immersion</a>
       </li>
-      <li routerLink="/layers/aurora">
-        <h5>Layer 3 - Aurora</h5>
+      <li>
+        <a class="h5" routerLink="/layers/aurora">Layer 3 - Aurora</a>
       </li>
-      <li routerLink="/layers/wadom">
-        <h5>Layer 4 - Wadom</h5>
+      <li>
+        <a class="h5" routerLink="/layers/wadom">Layer 4 - Wadom</a>
       </li>
-      <li routerLink="/layers/connection">
-        <h5>Layer 5 - Connection</h5>
+      <li>
+        <a class="h5" routerLink="/layers/connection">Layer 5 - Connection</a>
       </li>
-      <li routerLink="/layers/ether">
-        <h5>Layer 6 - Ether</h5>
+      <li>
+        <a class="h5" routerLink="/layers/ether">Layer 6 - Ether</a>
       </li>
-      <li routerLink="/layers/crypt">
-        <h5 id="hidden-layer" style="color: #161616;">Layer 7 - Crypt</h5>
+      <li>
+        <a class="h5" id="hidden-layer" [class.revealed]="isPillTaken" [attr.tabindex]="isPillTaken ? null : -1"
+          [attr.aria-hidden]="isPillTaken ? null : true" routerLink="/layers/crypt">Layer 7 - Crypt</a>
       </li>
     </ul>
   </div>
@@ -51,15 +53,13 @@
   </div>
 
   <div class="d-flex justify-content-center" style="margin-bottom: 5rem;">
-    <h4 class="neon-text" routerLink="/cyberia">Cyberia Cafe & Club</h4>
+    <a class="h4 neon-text" routerLink="/cyberia">Cyberia Cafe &amp; Club</a>
   </div>
 
-  <footer class="d-flex justify-content-center fixed-bottom p-2" (click)="openModal()" style="background-color: #161616;">
-    <small style="cursor: pointer;">
+  <footer class="d-flex justify-content-center fixed-bottom p-2" style="background-color: #161616;">
+    <small>
       &copy; {{currentime}}
-      <strong style="color: #007BFF; text-decoration: underline; cursor: pointer;">
-        Or3odev
-      </strong> All Rights Reserved.
+      <button type="button" class="info-btn" (click)="openModal()">Or3odev</button> All Rights Reserved.
     </small>
   </footer>
 </div>
