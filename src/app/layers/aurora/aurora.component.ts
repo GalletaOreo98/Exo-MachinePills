@@ -20,7 +20,8 @@ import confetti from 'canvas-confetti';
 export class AuroraComponent {
   layerMainData = layerMainData;
   layerBodyData = layerBodyData;
-  private audio: HTMLAudioElement;
+  private meowAudio = this.createAudio('/assets/audio/meow-cat.mp3');
+  private xmasAudio = this.createAudio('/assets/audio/short-8bits-xmas-song.mp3');
 
   constructor(private title: Title, private meta: Meta) {
     this.title.setTitle(this.layerMainData.layerName);
@@ -36,21 +37,16 @@ export class AuroraComponent {
     this.meta.updateTag({ name: 'twitter:title', content: 'Aurora' });
     this.meta.updateTag({ name: 'twitter:description', content: "Let's color all the ways." });
     this.meta.updateTag({ name: 'twitter:image', content: 'https://exo-machinepills.com/assets/images/layers/aurora/main.jpg' });
-
-    this.audio = new Audio();
-    this.audio.src = '/assets/audio/meow-cat.mp3';
   }
 
   handleImageCatClick() {
-    if (!this.audio) this.audio = new Audio('/assets/audio/meow-cat.mp3');
-    this.audio.pause();
-    this.audio.currentTime = 0;
-    this.audio.play();
+    this.meowAudio.currentTime = 0;
+    this.meowAudio.play();
   }
 
   handleImageXmasClick() {
-    this.audio.src = '/assets/audio/short-8bits-xmas-song.mp3';
-    this.audio.play();
+    this.xmasAudio.currentTime = 0;
+    this.xmasAudio.play();
     this.printConfetti();
   }
 
@@ -66,6 +62,13 @@ export class AuroraComponent {
   }
 
   ngOnDestroy(): void {
-    this.audio.pause();
+    this.meowAudio.pause();
+    this.xmasAudio.pause();
+  }
+
+  private createAudio(src: string): HTMLAudioElement {
+    const audio = new Audio();
+    audio.src = src;
+    return audio;
   }
 }
