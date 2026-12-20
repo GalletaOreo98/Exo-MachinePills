@@ -1,11 +1,13 @@
-import { Component, ElementRef, OnInit, Renderer2 } from '@angular/core';
+import { Component, DOCUMENT, OnDestroy, OnInit, Renderer2, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-error-page',
-  imports: [],
+  imports: [RouterLink],
   template: `
-    <div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+    <div class="d-flex flex-column justify-content-center align-items-center" style="height: 100vh;">
       <h1 class="error-text">Error 404</h1>
+      <a class="btn btn-danger" routerLink="/">Home</a>
     </div>
   `,
   styles: `
@@ -16,14 +18,15 @@ import { Component, ElementRef, OnInit, Renderer2 } from '@angular/core';
     }
   `
 })
-export default class ErrorPageComponent implements OnInit{
-  constructor(private renderer: Renderer2, private elementRef: ElementRef) { 
-    /* this.renderer.addClass(document.body, "testeoclass"); */
-  }
+export default class ErrorPageComponent implements OnInit, OnDestroy {
+  private renderer = inject(Renderer2);
+  private body = inject(DOCUMENT).body;
 
   ngOnInit(): void {
-    const body = this.renderer.parentNode(this.renderer.parentNode(this.elementRef.nativeElement));
-    console.log(body);
-    this.renderer.addClass(body, "error-page-bg");
+    this.renderer.addClass(this.body, 'error-page-bg');
+  }
+
+  ngOnDestroy(): void {
+    this.renderer.removeClass(this.body, 'error-page-bg');
   }
 }

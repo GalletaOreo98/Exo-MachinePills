@@ -3,7 +3,7 @@ import { HomeComponent } from './home/home.component';
 
 export const routes: Routes = [
     //Home
-    {path: '', component: HomeComponent},
+    {path: '', title: 'Exo-Machine Pills', component: HomeComponent},
   
     //The 7 layers
     {path: 'layers/essence', loadComponent: () => import('./layers/essence/essence.component').then(c => c.EssenceComponent)},
@@ -18,6 +18,6 @@ export const routes: Routes = [
     {path: 'cyberia', loadChildren: () => import('./cyberia/pages/cyberia/cyberia.routes').then(m => m.cyberiaRoutes)},
 
     //Error and redirect
-    {path: 'error', loadComponent: () => import('./error-page/error-page.component')},
-    {path: '**', component: HomeComponent},
+    {path: 'error', title: 'Error 404', loadComponent: () => import('./error-page/error-page.component')},
+    {path: '**', title: 'Error 404', loadComponent: () => import('./error-page/error-page.component')},
   ];

@@ -7,6 +7,7 @@ export const cyberiaRoutes: Routes = [
   },
   {
     path: 'laintest',
+    title: 'Lain Test',
     loadComponent: () => import('../laintest/laintest.component').then(c => c.LaintestComponent),
   }
 ];
