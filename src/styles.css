@@ -10,6 +10,7 @@
   --box: #170d1f;
   --box-hover: #2c1638;
   --line: #4d2c55;
+  --heading: #4a2a68;
   --ink: #f3e4f2;
   --muted: #c9b3cc;
   --on-accent: #1a0a1c;
@@ -75,8 +76,8 @@ code { font-size: .95em; overflow-wrap: anywhere; }
 
 .box > h2 {
   padding: 9px 14px;
-  background: var(--pink);
-  color: var(--on-accent);
+  background: var(--heading);
+  color: var(--ink);
   font-size: 18px;
 }
 
