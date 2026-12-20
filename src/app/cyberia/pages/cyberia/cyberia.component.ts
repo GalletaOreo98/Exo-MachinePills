@@ -27,6 +27,8 @@ export default class CyberiaComponent implements OnInit{
   private audio: HTMLAudioElement;
   private currentSong: number = 1;
 
+  private isDestroyed = false;
+
   //CANVAS VARS
   isMobile: boolean;
   hasEnoughScreenSize: boolean = window.matchMedia("(min-width: 406px)").matches;
@@ -130,6 +132,9 @@ export default class CyberiaComponent implements OnInit{
   }
 
   ngOnDestroy(): void {
+    //Detiene los bucles de animacion para que no sigan (ni inicien la musica) fuera de esta pagina
+    this.isDestroyed = true;
+    this.character.isDoingSomething = "";
     this.audio.pause();
   }
 
@@ -338,6 +343,7 @@ export default class CyberiaComponent implements OnInit{
         await delay(370);
       }
     }
+    if (this.isDestroyed) return;
 
     //animacion que se hara segun la variable "action" que recibimos a traves del boton html
     for (let i = 0; i < totalIterations; i++) {
@@ -346,6 +352,7 @@ export default class CyberiaComponent implements OnInit{
       this.updateCharacterAnimation(action);
       this.drawCharacter();
       await delay(85); // Tiempo entre animaciones en milisegundos
+      if (this.isDestroyed) return;
     }
 
     this.stopCharachter();
@@ -369,6 +376,7 @@ export default class CyberiaComponent implements OnInit{
         this.updateCharacterAnimation("MOV_IZQUIERDA");
         this.drawCharacter();
         await delay(185);
+        if (this.isDestroyed) return;
         this.clearCanvas();
         this.drawCanvasBackground();
         this.updateCharacterAnimation("STOP");
@@ -381,6 +389,7 @@ export default class CyberiaComponent implements OnInit{
         this.updateCharacterAnimation("MOV_DERECHA");
         this.drawCharacter();
         await delay(185);
+        if (this.isDestroyed) return;
         this.clearCanvas();
         this.drawCanvasBackground();
         this.updateCharacterAnimation("STOP");
