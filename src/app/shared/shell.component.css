@@ -28,7 +28,7 @@ main:focus { outline: none; }
 
 .about .box-body { text-align: center; }
 .about img { border-radius: 10px; background: var(--box-hover); image-rendering: pixelated; }
-.about-name { color: #fff; font: 500 26px/1.3 var(--font-title); }
+.about-name { color: #fff; font: 500 32px/1.3 var(--font-title); }
 
 .updates { display: grid; gap: 10px; margin: 0; list-style: none; }
 .updates time { display: block; color: var(--cyan); }

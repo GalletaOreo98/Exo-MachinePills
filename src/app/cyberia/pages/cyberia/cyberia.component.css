@@ -9,7 +9,7 @@ canvas { display: block; width: 800px; max-width: 100%; margin: 0 auto; image-re
 .games { max-width: 900px; margin: 0 auto; padding: 0 16px; justify-items: center; }
 h2 { color: #1eedfd; font: 400 clamp(36px, 9vw, 56px)/1 var(--font-pixel); text-align: center; }
 h2 span { color: #ff4f93; }
-h3 { color: #fff; font-size: 26px; margin-bottom: 6px; }
+h3 { color: #fff; font-size: 32px; margin-bottom: 6px; }
 .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; color: var(--ink); text-decoration: none; }
 .game:hover { border-color: #1eedfd; }
 .game img { display: block; }

@@ -20,7 +20,7 @@
   --cyan: #7be9ff;
   --accent: var(--pink);
   --font-body: "M PLUS Rounded 1c", system-ui, "Noto Sans", sans-serif;
-  --font-title: "Pixelify Sans", monospace;
+  --font-title: Monogram, monospace;
   --font-pixel: Monogram, monospace;
 }
 
@@ -80,7 +80,7 @@ code { color: var(--code); font-size: .95em; overflow-wrap: anywhere; }
   padding: 9px 14px;
   background: var(--heading);
   color: var(--ink);
-  font-size: 18px;
+  font-size: 24px;
 }
 
 .box-body { padding: 16px; }

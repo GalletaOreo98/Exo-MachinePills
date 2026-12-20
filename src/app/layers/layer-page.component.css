@@ -18,7 +18,7 @@
 }
 
 .number { color: var(--accent); }
-h1 { color: #fff; font-size: clamp(44px, 6vw, 84px); line-height: 1; }
+h1 { color: #fff; font-size: clamp(56px, 7.8vw, 104px); line-height: .8; }
 .tinted h1 { color: #ff648b; }
 picture { display: block; min-height: 400px; position: relative; }
 picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }

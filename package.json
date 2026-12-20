@@ -16,7 +16,6 @@
     "@angular/platform-browser": "^21.2.27",
     "@angular/router": "^21.2.27",
     "@fontsource/m-plus-rounded-1c": "^5.3.1",
-    "@fontsource/pixelify-sans": "^5.3.1",
     "canvas-confetti": "^1.9.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

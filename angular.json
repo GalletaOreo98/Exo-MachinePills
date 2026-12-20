@@ -30,7 +30,6 @@
             "styles": [
               "@fontsource/m-plus-rounded-1c/latin-400.css",
               "@fontsource/m-plus-rounded-1c/latin-700.css",
-              "@fontsource/pixelify-sans/latin-500.css",
               "src/styles.css"
             ],
             "scripts": []

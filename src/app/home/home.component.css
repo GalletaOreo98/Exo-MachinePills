@@ -1,5 +1,5 @@
 .pill { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 22px 26px; background: var(--box-hover); }
 .pill-text { flex: 1 1 220px; }
-.pill h2 { margin-bottom: 4px; padding: 0; background: none; color: #fff; font-size: 28px; }
+.pill h2 { margin-bottom: 4px; padding: 0; background: none; color: #fff; font-size: 36px; }
 .pill .btn:disabled { background: #3a1d48; color: var(--muted); cursor: default; }
-.latest { font-size: 24px; }
+.latest { font-size: 32px; }

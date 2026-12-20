@@ -27,7 +27,7 @@ Routing (`src/app/app.routes.ts`): `/` is `HomeComponent` (eagerly loaded), ever
 
 ### Styles
 
-`src/styles.css` holds the design tokens (`--bg`, `--box`, `--ink`, `--pink`, `--cyan`, `--accent`, `--font-*`) and the shared classes (`.box`, `.box-body`, `.btn`, `.btn.main`, `.btn-row`, `.stack`, `.pixel`, `.visually-hidden`, `.sky`, `.eyes`). Reuse them before adding component CSS. `--accent` is the colour of the current layer (buttons, player, cover border); box headings are always `--heading`. Animations must stay off under `prefers-reduced-motion`. Title and body fonts come from `@fontsource/*`, listed in `angular.json` → `styles`.
+`src/styles.css` holds the design tokens (`--bg`, `--box`, `--ink`, `--pink`, `--cyan`, `--accent`, `--font-*`) and the shared classes (`.box`, `.box-body`, `.btn`, `.btn.main`, `.btn-row`, `.stack`, `.pixel`, `.visually-hidden`, `.sky`, `.eyes`). Reuse them before adding component CSS. `--accent` is the colour of the current layer (buttons, player, cover border); box headings are always `--heading`. Animations must stay off under `prefers-reduced-motion`. The body font comes from `@fontsource/m-plus-rounded-1c` (listed in `angular.json` → `styles`); titles and pixel texts use Monogram (`assets/fonts/monogram.woff2`, the same font as the old `dsbios.ttf`).
 
 ### Shared (`src/app/shared/`)
 
