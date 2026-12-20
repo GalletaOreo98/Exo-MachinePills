@@ -78,6 +78,7 @@ export class LaintestComponent implements OnInit {
   displayedText = '(Toca para continuar)';
   charIndex = 0;
   typingSpeed = 30; // Velocidad de escritura (milisegundos)
+  private typingTimeout?: ReturnType<typeof setTimeout>;
   
   //Stats bars
   vitality = 100;
@@ -97,6 +98,7 @@ export class LaintestComponent implements OnInit {
   }
 
   ngOnDestroy(): void {
+    clearTimeout(this.typingTimeout);
     this.audio.pause();
   }
 
@@ -131,6 +133,8 @@ export class LaintestComponent implements OnInit {
     let topPersonality: string = '';
 
     for (let personality in this.personalityPoints) {
+      // NULL es solo un comodín y LGL se entrega como carta oculta
+      if (personality === 'NULL' || personality === 'LGL') continue;
       if (this.personalityPoints[personality] > maxPoints) {
         maxPoints = this.personalityPoints[personality];
         topPersonality = personality;
@@ -143,6 +147,7 @@ export class LaintestComponent implements OnInit {
 
     //Check if the top personality has the same points as another personality
     for (let personality in this.personalityPoints) {
+      if (personality === 'NULL') continue;
       if (this.personalityPoints[personality] == maxPoints && personality != topPersonality) {
         this.hasExtravagantPersonality = true;
         this.extravagantPersonality = 'Lain Glitch';
@@ -224,7 +229,7 @@ export class LaintestComponent implements OnInit {
       if (this.charIndex % 6 === 0) {
         this.playBlipSound();
       }
-      setTimeout(() => this.typeText(), this.typingSpeed);
+      this.typingTimeout = setTimeout(() => this.typeText(), this.typingSpeed);
     }
   }
 
@@ -248,7 +253,7 @@ export class LaintestComponent implements OnInit {
   }
 
   skipDialogue() {
-    console.log('Fin del diálogo.');
+    clearTimeout(this.typingTimeout);
     this.isDialoguing = false;
   }
 
