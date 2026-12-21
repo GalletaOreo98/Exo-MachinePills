@@ -8,7 +8,7 @@
       @if (pill.taken()) {
         <p>¿Era esto una cura o una llave?</p>
       } @else {
-        <p>Puede ayudar con la ceguera.</p>
+        <p>Puede ayudar con la ceguera</p>
       }
     </div>
     <button type="button" class="btn main" [disabled]="pill.taken()" (click)="pill.take()">
