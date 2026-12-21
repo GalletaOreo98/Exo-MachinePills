@@ -8,7 +8,7 @@ import { PlayerService } from './player.service';
     <h2>Now playing</h2>
     <div class="box-body">
       <div class="screen">
-        <p class="pixel status" role="status">{{ player.playing() ? 'Reproduciendo' : 'Detenido' }}</p>
+        <p class="pixel status" role="status">{{ player.playing() ? 'Playing' : 'Stopped' }}</p>
         <p class="track">Cyberia lyr{{ player.track() }}</p>
         <p>Sewerslvt</p>
         <div class="bars" [class.on]="player.playing()" aria-hidden="true">
@@ -46,7 +46,7 @@ import { PlayerService } from './player.service';
     .bars i:nth-child(even) { background: var(--cyan); }
     .bars.on i { transform: none; animation: eq .9s ease-in-out infinite alternate; }
     .controls { display: flex; gap: 6px; margin-top: 10px; }
-    .controls .btn { flex: 1; border-radius: 10px; }
+    .controls .btn { flex: 1; }
     svg { width: 18px; height: 18px; fill: currentColor; }
     @keyframes eq { to { transform: scaleY(.3); } }
   `

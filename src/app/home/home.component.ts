@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { LayerPostComponent } from '../layers/layer-post.component';
 import { NEWEST_POSTS } from '../layers/layers';
 import { PillService } from '../shared/pill.service';
@@ -10,7 +9,7 @@ import { PillImageComponent } from './pill-image.component';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ShellComponent, BannerComponent, LayerPostComponent, PillImageComponent],
+  imports: [ShellComponent, BannerComponent, LayerPostComponent, PillImageComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

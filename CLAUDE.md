@@ -31,10 +31,10 @@ Routing (`src/app/app.routes.ts`): `/` is `HomeComponent` (eagerly loaded), ever
 
 ### Shared (`src/app/shared/`)
 
-- `shell.component`: the three-column frame of Home and the layers (menu, about, updates / page / player, links). Content for the full-width header goes in the `shell-header` slot.
+- `shell.component`: the three-column frame of Home and the layers (menu, about, updates / page / player, Cyberia, Lain Test). Content for the full-width header goes in the `shell-header` slot.
 - `player.service.ts`: the single music player (`assets/audio/cyberia/lyr*.mp3`), shared by the sidebar and Cyberia. Pages with their own sound pause it first. Create sounds with `audio.ts`, which tolerates the browser blocking autoplay.
 - `pill.service.ts`: whether the pill was taken, which reveals Crypt in the menu. `seo.service.ts`: description and Open Graph tags.
-- `site.ts`: `LAST_UPDATE` (edited by hand when content is added) and the external links.
+- `site.ts`: `LAST_UPDATE` (edited by hand when content is added).
 
 ### Layers (`src/app/layers/`)
 

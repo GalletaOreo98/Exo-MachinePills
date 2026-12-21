@@ -4,11 +4,11 @@
   <section class="box pill">
     <app-pill-image [glitch]="pill.taken()" />
     <div class="pill-text" role="status">
-      <h2>Hora de tu píldora</h2>
+      <h2>Exo-Machine Pill</h2>
       @if (pill.taken()) {
-        <p>Ahora puedes ver la última capa: <a routerLink="/layers/crypt">Crypt</a></p>
+        <p>¿Era esto una cura o una llave?</p>
       } @else {
-        <p>Hay una capa que todavía no puedes ver.</p>
+        <p>Puede ayudar con la ceguera.</p>
       }
     </div>
     <button type="button" class="btn main" [disabled]="pill.taken()" (click)="pill.take()">

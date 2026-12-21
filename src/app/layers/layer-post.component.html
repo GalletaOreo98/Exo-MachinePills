@@ -28,7 +28,7 @@
     @if (item.links) {
       <div class="btn-row">
         @for (link of item.links; track link.url) {
-          <a class="btn main" [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+          <a class="btn action" [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
         }
       </div>
     }

@@ -4,7 +4,7 @@
 img { display: block; width: 100%; background: var(--box-hover); }
 .content { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; }
 .info { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.info time { color: var(--cyan); }
+.info time { color: var(--muted); }
 .date { margin-top: auto; color: var(--faint); }
 .date:first-child { margin: -6px 0; }
 .text { font-size: 17px; }
@@ -31,3 +31,7 @@ img { display: block; width: 100%; background: var(--box-hover); }
 }
 
 @keyframes glow { 50% { background-position: 75% 50%; } }
+
+/* Botones de accion: color fijo, igual que los encabezados de las ventanas */
+.action { background: var(--heading); font-weight: 700; }
+.action:hover { background: #5b3580; }

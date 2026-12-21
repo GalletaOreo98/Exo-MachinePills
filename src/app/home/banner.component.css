@@ -14,7 +14,7 @@
 .title h1 { color: #fff; font-size: clamp(52px, 7vw, 88px); line-height: .78; }
 /* "Exo" en un rosa algo mas oscuro que el del sitio */
 .title h1 span { color: #ff62b4; }
-.title p { margin-top: 14px; color: var(--cyan); font: 400 28px/1 var(--font-pixel); }
+.title p { margin-top: 14px; color: var(--muted); font: 400 28px/1 var(--font-pixel); }
 
 @media (max-width: 760px) {
   .banner { flex-direction: column-reverse; align-items: stretch; }
